@@ -1,0 +1,34 @@
+@startuml
+
+class Persona {
+    - nombre: str
+    - documento: str
+
+    + get_nombre(): str
+    + set_nombre(nombre: str)
+    + get_documento(): str
+    + set_documento(documento: str)
+}
+
+class Turno {
+    - numero: int
+    - persona: Persona
+
+    + get_numero(): int
+    + get_persona(): Persona
+}
+
+class CajaAtencion {
+    - cola_turnos: list
+    - contador: int
+
+    + agregar_persona(persona: Persona)
+    + atender_siguiente(): Turno
+    + esta_vacia(): bool
+    + proximo_turno(): Turno
+}
+
+Turno --> Persona
+CajaAtencion --> Turno
+
+@enduml
